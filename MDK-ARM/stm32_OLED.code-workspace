@@ -1,0 +1,41 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+
+        // 1. 完全关闭自动弹出建议
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "off",
+        "strings": "off"
+    },
+    // 2. 关闭触发字符（. -> ( 等）的补全
+    "editor.suggestOnTriggerCharacters": false,
+    // 3. 回车/空格不自动补全，只执行原操作
+    "editor.acceptSuggestionOnEnter": "off",
+    "editor.acceptSuggestionOnCommitCharacter": false,
+    // 4. 关闭代码片段补全
+    "editor.snippetSuggestions": "none",
+    // 5. 关闭参数提示
+    "editor.parameterHints.enabled": false,
+    // 6. 关闭悬停提示（可选，彻底无干扰）
+    "editor.hover.enabled": false,
+    // 7. 关闭Tab补全
+    "editor.tabCompletion": "off",
+    // // 8. 关闭EIDE的代码提示（如果有）
+    "eide.intelliSense.enable": false,
+    "eide.completion.enable":false,
+    "eide.aiAssistant.enable":false,
+    "eide.autoComplete.enable":false,
+
+    "C_Cpp.intelliSenseEngine":"default",
+    "C_Cpp.autocomplete":"default",
+    "settings": {
+        "editor.suggest.filterGraceful": false,
+        "editor.acceptSuggestionOnEnter": "off",
+        "editor.acceptSuggestionOnCommitCharacter": false
+    },
+    "extensions": {}
+}

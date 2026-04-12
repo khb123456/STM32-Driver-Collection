@@ -1,0 +1,87 @@
+# ==============================================
+# STM32 / Keil MDK 工程专用 .gitignore
+# 自动过滤编译垃圾、工程配置、系统文件，只保留源码
+# ==============================================
+
+# --------------------------
+# Keil MDK 编译/工程文件
+# --------------------------
+# 工程/配置文件
+*.uvproj
+*.uvopt
+*.uvprojx
+*.uvoptx
+*.uvgui.*
+*.uvguix.*
+*.uvmpw
+*.uvwork
+*.uvproj.bak
+*.uvopt.bak
+
+# 编译生成的中间文件
+*.d
+*.o
+*.obj
+*.crf
+*.lst
+*.lnp
+*.plg
+*.dep
+*.tra
+*.sct
+*.scvd
+*.axf
+*.elf
+*.hex
+*.bin
+*.out
+*.map
+*.htm
+*.html
+
+# 备份/临时文件
+*.bak
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+
+# --------------------------
+# STM32CubeMX 相关文件
+# --------------------------
+*.ioc
+*.mxproject
+*.cproject
+*.project
+
+# --------------------------
+# 系统/IDE 自动生成的文件
+# --------------------------
+# Windows 系统文件
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VS Code / IDEA 等编辑器配置
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.vs/
+
+# --------------------------
+# 其他不需要上传的文件
+# --------------------------
+# 日志/调试文件
+*.log
+*.jlink
+*.dbg
+# 固件/烧录文件（如果不需要上传可以保留，需要的话删掉这行）
+# *.hex
+# *.bin
