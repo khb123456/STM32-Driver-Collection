@@ -20,18 +20,20 @@ virtualFolder:
           folders:
             - name: Core
               files:
+                - path: ../Core/Inc/OLED.h
+                - path: ../Core/Src/OLED.c
+                - path: ../Core/Inc/OLED_Font.h
+                - path: ../Core/Src/i2c_bus.c
+                - path: ../Core/Inc/i2c_bus.h
+                - path: ../Core/Inc/MyI2C.h
+                - path: ../Core/Src/MyI2C.c
+                - path: ../Core/Src/OLED_Font.c
+                - path: ../Core/Src/Key.c
                 - path: ../Core/Src/main.c
                 - path: ../Core/Src/gpio.c
+                - path: ../Core/Src/i2c.c
                 - path: ../Core/Src/stm32f1xx_it.c
                 - path: ../Core/Src/stm32f1xx_hal_msp.c
-                - path: ../Core/Inc/OLED.h
-                - path: ../Core/Inc/OLED_Font.h
-                - path: ../Core/Src/OLED.c
-                - path: ../Core/Src/OLED_Font.c
-                - path: ../Core/Src/MyI2C.c
-                - path: ../Core/Inc/MyI2C.h
-                - path: ../Core/Inc/i2c_bus.h
-                - path: ../Core/Src/i2c_bus.c
               folders: []
     - name: Drivers
       files: []
@@ -100,7 +102,7 @@ targets:
             warnings: all-warnings
           global:
             output-debug-info: enable
-            use-microLIB: false
+            use-microLIB: true
           linker:
             $outputTaskExcludes:
               - .bin
@@ -176,7 +178,7 @@ targets:
                 startAddr: "0x8000000"
               tag: IROM
             - id: 2
-              isChecked: true
+              isChecked: false
               isStartup: false
               mem:
                 size: "0x0"

@@ -49,6 +49,7 @@
 /* USER CODE BEGIN PV */
 Key_t Key1;
 
+uint32_t sys_tick=0;
 
 
 /* USER CODE END PV */
@@ -56,7 +57,7 @@ Key_t Key1;
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
-
+void Key_Handle(Key_t *key);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -97,16 +98,15 @@ int main(void)
   /* USER CODE BEGIN 2 */
   OLED_Init();
   OLED_Clear();
-//  Key_Init(&Key1,Key1_GPIO_Port,Key1_Pin,0);
-  OLED_ShowString(0,0,"Hello,world",16,0);
-  sprintf(display_buf,"123456789");
-  OLED_ShowString(0,2,display_buf,16,0);
+  Key_Init(&Key1,Key1_GPIO_Port,Key1_Pin,0);
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+
+    Key_Handle(&Key1);
 	
     /* USER CODE END WHILE */
 
@@ -155,7 +155,29 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void Key_Handle(Key_t *key)
+{
+    /* periodic scan every ~10ms */
+    if ((uwTick - sys_tick) > 10)
+    {
+        sys_tick = uwTick;
+        Key_Scan(key);
+        switch (key->event)
+        {
+        case KEY_CLICK:
+            OLED_ShowString(0, 0, "Test 01", 16, 0);
+            break;
+        case KEY_DOUBLE:
+            OLED_ShowString(0, 0, "Task 02", 16, 0);
+            break;
+        case KEY_LONG:
+            OLED_ShowString(0, 0, "Task 03", 16, 0);
+            break;
+        default:
+            break;
+        }
+    }
+}
 /* USER CODE END 4 */
 
 /**
