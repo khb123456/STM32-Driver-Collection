@@ -28,6 +28,7 @@
 #include "stdio.h"
 #include "string.h"
 #include "Key.h"
+#include "Menu.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -99,6 +100,7 @@ int main(void)
   OLED_Init();
   OLED_Clear();
   Key_Init(&Key1,Key1_GPIO_Port,Key1_Pin,0);
+  Menu_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -162,20 +164,11 @@ void Key_Handle(Key_t *key)
     {
         sys_tick = uwTick;
         Key_Scan(key);
-        switch (key->event)
-        {
-        case KEY_CLICK:
-            OLED_ShowString(0, 0, "Test 01", 16, 0);
-            break;
-        case KEY_DOUBLE:
-            OLED_ShowString(0, 0, "Task 02", 16, 0);
-            break;
-        case KEY_LONG:
-            OLED_ShowString(0, 0, "Task 03", 16, 0);
-            break;
-        default:
-            break;
-        }
+    /* 将按键事件转发给菜单模块处理 */
+    if (key->event != KEY_NONE)
+    {
+      Menu_HandleEvent((uint8_t)key->event);
+    }
     }
 }
 /* USER CODE END 4 */
